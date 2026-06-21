@@ -1,0 +1,28 @@
+[
+  {
+    "id": "moutu7mp-4chuqa",
+    "name": "Wend",
+    "company": "3rd party",
+    "role": "",
+    "phone": "",
+    "email": "",
+    "type": "client",
+    "notes": "",
+    "lastContactDate": "",
+    "createdAt": "2026-05-07T01:48:09.889Z",
+    "department": "",
+    "title": ""
+  },
+  {
+    "id": "mov3a1q7-zhmmm0",
+    "name": "Sam",
+    "company": "SPA",
+    "role": "CSM",
+    "phone": "111",
+    "email": "XX",
+    "type": "client",
+    "notes": "FOCAL",
+    "lastContactDate": "",
+    "createdAt": "2026-05-07T06:12:25.279Z"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "mpux4h09-yh7dao",
+    "content": "23233",
+    "x": 418,
+    "y": 60,
+    "color": "#c8e6c9",
+    "zIndex": 13,
+    "width": 288,
+    "height": 321
+  },
+  {
+    "id": "mq857ci1-tqewpk",
+    "content": "TEST",
+    "x": 828,
+    "y": 186,
+    "width": 220,
+    "height": 200,
+    "color": "#c8e6c9",
+    "zIndex": 15,
+    "createdAt": "2026-06-10T14:07:01.129Z"
+  }
+]

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnergyManagement</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='6' width='18' height='12' rx='2' stroke='%234bcfa0' stroke-width='2' fill='none'/%3E%3Crect x='20' y='10' width='3' height='4' rx='0.5' fill='%234bcfa0'/%3E%3Crect x='4' y='8.5' width='14' height='7' rx='1' fill='%234bcfa0'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="src/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- License Activation Overlay -->
+    <div class="license-overlay" id="licenseOverlay">
+        <div class="license-card">
+            <div id="licenseLoading">
+                <div class="license-spinner"></div>
+                <div class="license-loading-text" data-i18n="license.verifying">正在验证授权...</div>
+            </div>
+            <div id="licenseActivation" style="display:none;">
+                <div class="license-icon"><i class="fas fa-lock"></i></div>
+                <h2 class="license-title" data-i18n="license.required">需要授权</h2>
+                <p class="license-subtitle" data-i18n="license.activatePrompt">请激活产品以继续使用</p>
+                <div class="license-product-badge" data-i18n="license.productBadge">P001 — EnergyManagement</div>
+                <div class="license-input-group">
+                    <input type="text" id="licenseKeyInput" class="license-input" data-i18n-placeholder="license.placeholder" placeholder="请输入授权码" autocomplete="off" spellcheck="false">
+                    <button class="btn btn-primary" id="licenseActivateBtn"><i class="fas fa-check-circle"></i> <span data-i18n="license.activateBtn">激活</span></button>
+                </div>
+                <div style="margin-top:12px;text-align:center;">
+                    <button class="btn btn-ghost btn-sm" id="licenseTrialBtn" style="display:none;"><i class="fas fa-clock"></i> <span data-i18n="license.continueTrial">继续试用</span></button>
+                </div>
+                <div class="license-error" id="licenseError"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app">
+        <header id="top-bar">
+            <div class="top-bar-left">
+                <div class="logo-area">
+                    <i class="fas fa-battery-full logo-icon"></i>
+                    <span class="system-name" id="systemName">EnergyManagement</span>
+                    <span class="version-badge" id="versionBadge">v0.7.0</span>
+                    <span class="product-badge">P001</span>
+                </div>
+            </div>
+            <div class="top-bar-center">
+                <div class="date-navigation" id="dateNav">
+                    <button class="btn btn-ghost btn-icon" id="prevDayBtn" data-i18n-title="misc.prevDay" title="前一天"><i class="fas fa-chevron-left"></i></button>
+                    <span class="date-display" id="dateDisplay"></span>
+                    <button class="btn btn-ghost btn-icon" id="nextDayBtn" data-i18n-title="misc.nextDay" title="后一天"><i class="fas fa-chevron-right"></i></button>
+                    <button class="btn btn-sm" id="todayBtn" data-i18n="timeline.today">今天</button>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <button class="btn btn-ghost btn-icon" id="themeToggleBtn" data-i18n-title="misc.toggleTheme" title="切换主题"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-ghost btn-icon" id="helpBtn" data-i18n-title="misc.help" title="帮助"><i class="fas fa-question-circle"></i></button>
+            </div>
+        </header>
+
+        <main id="main-container">
+            <nav id="view-switcher">
+                <button class="view-btn active" data-view="timeline" title="时间轴">
+                    <i class="fas fa-timeline"></i>
+                    <span data-i18n="timeline.today">时间轴</span>
+                </button>
+                <button class="view-btn" data-view="stats" title="统计">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-i18n="stats.title">统计</span>
+                </button>
+                <button class="view-btn" data-view="workflow" title="工作流">
+                    <i class="fas fa-diagram-project"></i>
+                    <span data-i18n="workflow.title">工作流</span>
+                </button>
+                <button class="view-btn" data-view="notes" title="便签">
+                    <i class="fas fa-sticky-note"></i>
+                    <span data-i18n="notes.title">便签</span>
+                </button>
+                <button class="view-btn" data-view="mindmap" title="思维导图">
+                    <i class="fas fa-brain"></i>
+                    <span data-i18n="mindmap.navLabel">导图</span>
+                </button>
+                <button class="view-btn" data-view="settings" title="设置">
+                    <i class="fas fa-cog"></i>
+                    <span data-i18n="settings.title">设置</span>
+                </button>
+            </nav>
+
+            <section class="view-content active" id="view-timeline">
+                <div class="timeline-view">
+                    <div class="timeline-main">
+                        <div class="timeline-panel" id="timelinePanel">
+                            <div class="timeline-header">
+                                <span class="timeline-today-label" id="timelineDateLabel" data-i18n="timeline.today">今天</span>
+                                <div class="timeline-controls">
+                                    <button class="btn btn-sm btn-ghost" id="scrollToNowBtn"><i class="fas fa-location-dot"></i> <span data-i18n="timeline.now">现在</span></button>
+                                    <button class="btn btn-sm btn-ghost" id="addEventBtn" title="添加事件"><i class="fas fa-plus"></i> <span data-i18n="timeline.addEvent">事件</span></button>
+                                </div>
+                            </div>
+                            <div class="timeline-scroll" id="timelineScroll">
+                                <div class="timeline-container" id="timelineContainer">
+                                    <!-- Time labels and events rendered by JS -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="week-month-section">
+                            <div class="week-view" id="weekView">
+                                <div class="week-header">
+                                    <button class="btn btn-ghost btn-icon-sm" id="prevWeekBtn"><i class="fas fa-chevron-left"></i></button>
+                                    <span class="week-range-label" id="weekRangeLabel"></span>
+                                    <button class="btn btn-ghost btn-icon-sm" id="nextWeekBtn"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                                <div class="week-grid" id="weekGrid"></div>
+                            </div>
+                            <div class="month-view" id="monthView">
+                                <div class="month-header">
+                                    <button class="btn btn-ghost btn-icon-sm" id="prevMonthBtn"><i class="fas fa-chevron-left"></i></button>
+                                    <span class="month-label" id="monthLabel"></span>
+                                    <button class="btn btn-ghost btn-icon-sm" id="nextMonthBtn"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                                <div class="month-grid" id="monthGrid"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="side-panel" id="sidePanel">
+                        <div class="panel-section clock-section">
+                            <div class="clock-display">
+                                <div class="clock-time" id="clockTime">00:00:00</div>
+                                <div class="clock-date" id="clockDate">----年--月--日 周-</div>
+                            </div>
+                        </div>
+                        <div class="panel-section">
+                            <div class="panel-section-header">
+                                <h3><i class="fas fa-stopwatch"></i> <span data-i18n="timer.title">计时器</span></h3>
+                            </div>
+                            <div class="timer-panel" id="timerPanel">
+                                <div class="timer-display" id="timerDisplay">00:00:00</div>
+                                <div class="timer-label" id="timerLabel" data-i18n="timer.ready">就绪</div>
+                                <div class="timer-controls">
+                                    <button class="btn btn-primary btn-sm" id="timerStartBtn"><i class="fas fa-play"></i> <span data-i18n="timer.start">开始</span></button>
+                                    <button class="btn btn-ghost btn-sm" id="timerPauseBtn" disabled><i class="fas fa-pause"></i></button>
+                                    <button class="btn btn-ghost btn-sm" id="timerResetBtn"><i class="fas fa-stop"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-section">
+                            <div class="panel-section-header">
+                                <h3><i class="fas fa-chart-simple"></i> <span data-i18n="stats.weekly">本周统计</span></h3>
+                            </div>
+                            <div class="stats-panel" id="statsPanel"></div>
+                        </div>
+                        <div class="panel-section">
+                            <div class="panel-section-header">
+                                <h3><i class="fas fa-repeat"></i> <span data-i18n="stdtask.title">标准化任务</span></h3>
+                                <button class="btn btn-ghost btn-icon-sm" id="addStandardTaskBtn" data-i18n-title="stdtask.new" title="新建标准化任务"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="standard-tasks-list" id="standardTasksList"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="view-content" id="view-settings">
+                <div class="page-view">
+                    <div class="page-view-header">
+                        <h2><i class="fas fa-cog"></i> <span data-i18n="settings.title">Settings</span></h2>
+                    </div>
+                    <div class="page-view-body settings-body" id="settingsContainer">
+                        <!-- Settings rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="view-content" id="view-notes">
+                <div class="page-view">
+                    <div class="page-view-header">
+                        <h2><i class="fas fa-sticky-note"></i> <span data-i18n="notes.title">Sticky Notes</span></h2>
+                        <div style="display:flex;gap:6px;">
+                            <button class="btn btn-sm btn-primary" id="addNoteBtn"><i class="fas fa-plus"></i> <span data-i18n="notes.new">New Note</span></button>
+                        </div>
+                    </div>
+                    <div class="notes-canvas" id="notesContainer">
+                        <!-- Notes rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="view-content" id="view-stats">
+                <div class="page-view">
+                    <div class="page-view-header">
+                        <h2><i class="fas fa-chart-line"></i> <span data-i18n="stats.title">数据统计</span></h2>
+                    </div>
+                    <div class="page-view-body stats-body">
+                        <div class="chart-section">
+                            <h3><i class="fas fa-bolt"></i> <span data-i18n="stats.energyTrend">精力消耗趋势</span></h3>
+                            <canvas id="energyChart"></canvas>
+                        </div>
+                        <div class="chart-section">
+                            <h3><i class="fas fa-chart-simple"></i> <span data-i18n="stats.iconCategoryTrend">图标类别耗时趋势</span></h3>
+                            <canvas id="typeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view-content" id="view-workflow">
+                <div class="page-view">
+                    <div class="page-view-header">
+                        <h2><i class="fas fa-diagram-project"></i> <span data-i18n="workflow.management">Workflow Management</span></h2>
+                        <div style="display:flex;gap:6px;">
+                            <button class="btn btn-sm" id="contactsBtn"><i class="fas fa-address-book"></i> <span data-i18n="workflow.contacts">Contacts</span></button>
+                            <button class="btn btn-sm" id="manageTemplatesBtn"><i class="fas fa-layer-group"></i> <span data-i18n="workflow.templates">Templates</span></button>
+                            <button class="btn btn-sm btn-primary" id="addWorkTaskBtn"><i class="fas fa-plus"></i> <span data-i18n="workflow.newTask">New Task</span></button>
+                        </div>
+                    </div>
+                    <div class="page-view-body" id="workflowContainer"></div>
+                </div>
+            </section>
+            <section class="view-content" id="view-mindmap">
+                <div class="page-view mm-view">
+                    <div class="page-view-header">
+                        <h2><i class="fas fa-project-diagram"></i> <span id="mmViewTitle" data-i18n="mindmap.title">思维导图</span></h2>
+                        <div style="display:flex;gap:6px;" id="mmToolbar">
+                            <button class="btn btn-sm" id="mmBackBtn" style="display:none;"><i class="fas fa-arrow-left"></i> <span data-i18n="common.back">返回</span></button>
+                            <button class="btn btn-sm" id="mmNewBtn"><i class="fas fa-plus"></i> <span data-i18n="mindmap.new">新建导图</span></button>
+                            <button class="btn btn-sm" id="mmSettingsBtn" style="display:none;"><i class="fas fa-palette"></i> <span data-i18n="mindmap.canvasSettings">画布设置</span></button>
+                            <button class="btn btn-sm" id="mmExportBtn" style="display:none;"><i class="fas fa-file-image"></i> <span data-i18n="mindmap.export">导出图片</span></button>
+                            <button class="btn btn-sm btn-primary" id="mmSaveBtn" style="display:none;"><i class="fas fa-check"></i> <span data-i18n="common.save">保存</span></button>
+                        </div>
+                    </div>
+                    <div class="page-view-body mm-body" id="mmContainer">
+                        <!-- MindMap list or editor rendered by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="status-bar">
+            <span id="statusText"><i class="fas fa-circle" style="font-size:8px;color:var(--primary);margin-right:6px;"></i><span data-i18n="common.ready">就绪</span></span>
+            <span style="flex:1;"></span>
+            <button class="btn btn-ghost btn-icon-sm" id="testReminderBtn" data-i18n-title="misc.testReminder" title="测试提醒弹窗" style="margin-right:8px;font-size:11px;"><i class="fas fa-bell"></i></button>
+            <span id="statusDataInfo" class="status-data-info" data-i18n="status.notConnected">未连接数据源</span>
+        </footer>
+    </div>
+
+    <!-- Welcome Wizard Overlay -->
+    <div class="wizard-overlay" id="wizardOverlay">
+        <div class="wizard-card">
+            <div class="wizard-icon"><i class="fas fa-battery-full"></i></div>
+                    <h1 class="wizard-title" data-i18n="wizard.welcomeTitle">欢迎使用 EnergyManagement</h1>
+                    <p class="wizard-subtitle" data-i18n="wizard.welcomeSubtitle">您的个人精力管理平台</p>
+                    <p class="wizard-desc" data-i18n="wizard.welcomeDesc">管理日程和事件，一切数据存储在您自己的电脑上。</p>
+            <button class="btn btn-primary btn-lg" id="startSetupBtn"><i class="fas fa-folder-open"></i> <span data-i18n="wizard.selectFolder">选择数据文件夹</span></button>
+            <p class="wizard-hint" data-i18n="wizard.browserHint">需要 Chrome/Edge 86+ 浏览器 | 数据仅存储在本地</p>
+        </div>
+    </div>
+
+    <!-- Event/Item Modal -->
+    <div class="modal" id="itemModal" style="display:none;">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h3 id="modalTitle">标题</h3>
+                <button class="btn btn-ghost btn-icon" id="modalCloseBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic form content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" id="modalCancelBtn"><span data-i18n="common.cancel">Cancel</span></button>
+                <button class="btn btn-primary" id="modalSaveBtn"><i class="fas fa-check"></i> <span data-i18n="common.save">Save</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MindMap Connection Style Popup -->
+    <div class="mm-style-popup" id="mmStylePopup" style="display:none;">
+        <div class="mm-style-popup-header" data-i18n="mindmap.connectionStyle">连线样式</div>
+        <div class="mm-style-popup-body" id="mmStyleList">
+            <button class="mm-style-btn" data-style="solid"><i class="fas fa-minus"></i> <span data-i18n="mindmap.styleSolid">实线</span></button>
+            <button class="mm-style-btn" data-style="dashed"><i class="fas fa-minus" style="opacity:0.5"></i> <span data-i18n="mindmap.styleDashed">虚线</span></button>
+            <button class="mm-style-btn" data-style="breathing"><i class="fas fa-wave-square"></i> <span data-i18n="mindmap.styleBreathing">呼吸发光</span></button>
+            <div class="mm-style-divider"></div>
+            <button class="mm-style-btn" data-style="arrow-right"><i class="fas fa-arrow-right"></i> <span data-i18n="mindmap.styleArrowRight">A→B 方向</span></button>
+            <button class="mm-style-btn" data-style="arrow-left"><i class="fas fa-arrow-left"></i> <span data-i18n="mindmap.styleArrowLeft">B→A 亮斑</span></button>
+            <button class="mm-style-btn" data-style="arrow-both"><i class="fas fa-arrows-left-right"></i> <span data-i18n="mindmap.styleArrowBoth">双向</span></button>
+            <div class="mm-style-divider"></div>
+            <button class="mm-style-btn mm-style-delete" id="mmDeleteConnBtn"><i class="fas fa-trash"></i> <span data-i18n="mindmap.deleteConnection">删除连线</span></button>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Dialog -->
+    <div class="modal confirm-modal" id="confirmModal" style="display:none;">
+        <div class="modal-backdrop" id="confirmBackdrop"></div>
+        <div class="modal-content confirm-content">
+            <div class="confirm-icon-wrap" id="confirmIconWrap">
+                <i class="fas fa-exclamation-triangle" id="confirmIcon"></i>
+            </div>
+            <h3 class="confirm-title" id="confirmTitle" data-i18n="common.confirm">确认</h3>
+            <div class="confirm-body" id="confirmBody"></div>
+            <div class="confirm-footer">
+                <button class="btn btn-ghost" id="confirmCancelBtn"><span data-i18n="confirm.cancelText">取消</span></button>
+                <button class="btn btn-primary" id="confirmOkBtn"><i class="fas fa-check"></i> <span data-i18n="confirm.confirmText">确认</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Audio element for notification sounds -->
+    <audio id="notifSound" preload="auto" style="display:none;"></audio>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-box">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loadingText" data-i18n="common.loading">加载中...</div>
+        </div>
+    </div>
+
+    <script src="src/licensing.js"></script>
+    <script src="src/i18n.js"></script>
+    <script src="src/script.js"></script>
+</body>
+</html>

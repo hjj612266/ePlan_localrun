@@ -1,0 +1,71 @@
+[
+  {
+    "id": "WT-001",
+    "title": "test",
+    "description": "teste1",
+    "goal": "teaea20$",
+    "date": "2026-06-01T00:00:00.000Z",
+    "type": "work",
+    "status": "active",
+    "workflows": [
+      {
+        "templateId": "WFT-001",
+        "title": "标准开发流程",
+        "tasks": [
+          {
+            "seq": 1,
+            "who": "Tina Tian",
+            "doWhat": "需求调研与分析",
+            "byWhen": "",
+            "status": "pending",
+            "progress": 0,
+            "comments": "",
+            "helpNeeded": ""
+          },
+          {
+            "seq": 2,
+            "who": "Sam",
+            "doWhat": "技术方案设计",
+            "byWhen": "",
+            "status": "pending",
+            "progress": 0,
+            "comments": "",
+            "helpNeeded": ""
+          },
+          {
+            "seq": 3,
+            "who": "Sam",
+            "doWhat": "编码实现ttttt",
+            "byWhen": "",
+            "status": "pending",
+            "progress": 0,
+            "comments": "",
+            "helpNeeded": ""
+          },
+          {
+            "seq": 4,
+            "who": "",
+            "doWhat": "测试验证",
+            "byWhen": "",
+            "status": "pending",
+            "progress": 0,
+            "comments": "",
+            "helpNeeded": ""
+          },
+          {
+            "seq": 5,
+            "who": "",
+            "doWhat": "部署上线",
+            "byWhen": "",
+            "status": "pending",
+            "progress": 0,
+            "comments": "",
+            "helpNeeded": ""
+          }
+        ]
+      }
+    ],
+    "createdAt": "2026-06-01T00:47:25.327Z",
+    "selectedTemplates": "WFT-001"
+  }
+]

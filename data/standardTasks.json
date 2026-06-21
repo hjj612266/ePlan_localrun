@@ -1,0 +1,17 @@
+[
+  {
+    "id": "STD-001",
+    "title": "八段锦",
+    "startTime": "2026-05-07T23:00:00.000Z",
+    "duration": 15,
+    "type": "body",
+    "priority": "normal",
+    "notes": "",
+    "icon": "fa-running",
+    "recurring": {
+      "type": "daily",
+      "endDate": "2026-12-31"
+    },
+    "createdAt": "2026-05-08T06:18:45.825Z"
+  }
+]

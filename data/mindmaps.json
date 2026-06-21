@@ -1,0 +1,83 @@
+[
+  {
+    "id": "mq855hnj-lka1wa",
+    "name": "NEW P",
+    "canvasBgColor": "#0a0e14",
+    "cards": [
+      {
+        "id": 1,
+        "title": "新卡片",
+        "description": "双击编辑描述…",
+        "x": 2419,
+        "y": 2341,
+        "color": null,
+        "_height": 120
+      },
+      {
+        "id": 2,
+        "title": "新卡片",
+        "description": "双击编辑描述…",
+        "x": 2068,
+        "y": 2355,
+        "color": null,
+        "_height": 120
+      },
+      {
+        "id": 3,
+        "title": "新卡片",
+        "description": "双击编辑描述…",
+        "x": 2114,
+        "y": 2111,
+        "color": null,
+        "_height": 120
+      },
+      {
+        "id": 4,
+        "title": "新卡片",
+        "description": "双击编辑描述…",
+        "x": 1826,
+        "y": 2207,
+        "color": null,
+        "_height": 120
+      }
+    ],
+    "connections": [
+      {
+        "id": 1,
+        "fromCardId": 2,
+        "fromAnchor": "right",
+        "toCardId": 1,
+        "toAnchor": "left",
+        "style": "arrow-right"
+      },
+      {
+        "id": 2,
+        "fromCardId": 3,
+        "fromAnchor": "bottom",
+        "toCardId": 2,
+        "toAnchor": "top",
+        "style": "breathing"
+      },
+      {
+        "id": 3,
+        "fromCardId": 3,
+        "fromAnchor": "right",
+        "toCardId": 1,
+        "toAnchor": "top",
+        "style": "breathing"
+      },
+      {
+        "id": 4,
+        "fromCardId": 3,
+        "fromAnchor": "left",
+        "toCardId": 4,
+        "toAnchor": "right",
+        "style": "solid"
+      }
+    ],
+    "nextCardId": 5,
+    "nextConnId": 5,
+    "createdAt": "2026-06-10T14:05:34.495Z",
+    "updatedAt": "2026-06-10T14:11:26.787Z"
+  }
+]
